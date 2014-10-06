@@ -68,8 +68,7 @@
     hence you can't execute the last steps as there are no binary files 
     [ ../../bin/python2.7 setup.py build
      ../../bin/python2.7 setup.py install ]
-    then check if you have given the absolute path of the directory in the local.cfg file. You can try doing that   
-    and check again.
+    then check if you have given the absolute path of the directory in the local.cfg file. You can try doing that and check again.
 
 Tips:
 
