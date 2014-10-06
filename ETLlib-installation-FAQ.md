@@ -1,4 +1,4 @@
-                                **********# ETLlib installation FAQ**********
+# ETLlib installation FAQ
 (Note: Please refer the README.md for installation instructions )
 
 1. How do I install ETLlib on Ubuntu ?
