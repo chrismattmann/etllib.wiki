@@ -16,7 +16,7 @@ $ python
 >> import tika
 >>
 ```
-If the you do not get any messages after `import tika` then instalation is  success. we are ready to move forward with the etllib installation:
+If the you do not get any messages after `import tika` then installation is successful. We are ready to move forward with the etllib installation:
 
 ```
 1. git clone https://github.com/chrismattmann/etllib.git
