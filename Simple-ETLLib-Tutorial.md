@@ -56,7 +56,7 @@ accountCreateDte
 interests
 ```
 
-(this assumes a 11 column schema, with those headers; this tutorial was sourced from a social media sample dataset called 'pixstory' with this schema. Your own schema may vary)
+(this assumes a 11 column schema, with those headers; this tutorial was sourced from a social media sample dataset called `pixstory` with this schema. Your own schema may vary)
 
 ## Sample `encoding.conf` file
 ```
