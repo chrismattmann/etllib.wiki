@@ -1,32 +1,16 @@
-Welcome to a short guide on how to install, configure and use ETLLib. For the purposes of this tutorial, we will assume you have a single CSV file with 10s of K of rows. You can use ETLlib to go from a single CSV file with many 10s of K rows, to many JSON files that you can then use to compute [tika-similarity](https://github.com/chrismattmann/tika-similarity/) on. I'll post another thread on this shortly. For now, here's how to make ETLLib work. I would appreciate those who have been having trouble with it in the class please test this out in your own environment and post back here if it fixes your issue which it totally should. :thread: to follow
-:+1:
-3
+Welcome to a short guide on how to install, configure and use ETLLib. For the purposes of this tutorial, we will assume you have a single CSV file with 10s of K of rows. You can use ETLlib to go from a single CSV file with many 10s of K rows, to many JSON files that you can then use to compute [tika-similarity](https://github.com/chrismattmann/tika-similarity/) on. 
 
-24 replies
+# Preparation: Turning your CSV into a TSV
 
+So the first step is to take your CSV and get it turned into a TSV. We'll use a Python solution for this, which is independent of whether or not you are using Linux/Mac or Windows. Additionally for this step you are going to have to use Python 2.7. You can use pyenv to get a Python 2.7 version (I personally used 2.7.18). Pyenv works on both Mac and *nix systems. See [here](https://medium.datadriveninvestor.com/how-to-install-and-manage-multiple-python-versions-on-linux-916990dabe4b)
 
-Chris Mattmann
-:twitter-verified:  [11 months ago](https://uscdatascience.slack.com/archives/C04JM790KHS/p1677967201400059?thread_ts=1677967158.861199&cid=C04JM790KHS)
-So the first step is to take your CSV and get it turned into a TSV. We'll use a Python solution for this, which is independent of whether or not you are using Linux/Mac or Windows. Additionally for this step you are going to have to use Python 2.7. You can use pyenv to get a Python 2.7 version (I personally used 2.7.18). Pyenv works on both Mac and *nix systems. See here: https://medium.datadriveninvestor.com/how-to-install-and-manage-multiple-python-versions-on-linux-916990dabe4b (edited) 
+The expanded tutorial with concise explanations and screenshots is [here](https://medium.datadriveninvestor.com/how-to-install-and-manage-multiple-python-versions-on-linux-916990dabe4b).
 
-MediumMedium
-[How to Install and Manage Multiple Python Versions on Linux](https://medium.datadriveninvestor.com/how-to-install-and-manage-multiple-python-versions-on-linux-916990dabe4b)
-The expanded tutorial with concise explanations and screenshots
-Reading time
-13 min read
-Dec 7th, 2021 (270 kB)
-https://medium.datadriveninvestor.com/how-to-install-and-manage-multiple-python-versions-on-linux-916990dabe4b
+1. Install CSVKit. `pip install csvkit==0.9.2`
 
+Assuming that you have many files of 10k rows in CSV, you can use the following command on each of the 10k dataset parts. You will want to run it on your whole 100s of K CSV row dataset. Here's the command to quickly generate a TSV from your source CSV (assume it's called `data.csv`) of 10k rows: 
 
-
-Chris Mattmann
-:twitter-verified:  [11 months ago](https://uscdatascience.slack.com/archives/C04JM790KHS/p1677967217407709?thread_ts=1677967158.861199&cid=C04JM790KHS)
-Install CSVKit. pip install csvkit==0.9.2
-
-
-Chris Mattmann
-:twitter-verified:  [11 months ago](https://uscdatascience.slack.com/archives/C04JM790KHS/p1677967435300169?thread_ts=1677967158.861199&cid=C04JM790KHS)
-I used it on one of the 10k dataset parts. You will want to run it on your whole 95k dataset. Here's the command to quickly generate a TSV from your source CSV: csvformat -T 10000\ data.csv > 10000\ data.tsv
+1. `csvformat -T 10000\ data.csv > 10000\ data.tsv`
 
 
 Chris Mattmann
