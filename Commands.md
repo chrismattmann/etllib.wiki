@@ -84,8 +84,8 @@ translatejson -i in.json -j out.json -c translate.cols -f es -t en -r ./translat
 `translate.cols` is one field name per line. `-p` / Bing credentials in older
 docs are gone; Tika does the translation.
 
-This command needs **hirlite**. That package often does not build on Python
-3.9–3.13. For many-to-English at scale, use
+This command needs **hirlite** (`pip install -e ".[translate]"`). That package
+often does not build on Python 3.10–3.13. For many-to-English at scale, use
 [BigTranslate](https://github.com/chrismattmann/bigtranslate) (Pantogloss), not
 this CLI.
 

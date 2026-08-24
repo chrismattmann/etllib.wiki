@@ -1,8 +1,8 @@
 # Getting Started
 
-Runtime: **Python 3.9–3.13**. CI on GitHub Actions covers that range. The
-`libmagic` shared library is required (`python-magic` is only the ctypes
-binding).
+Runtime: **Python 3.10–3.13**. CI on GitHub Actions covers that range.
+Packaging is `pyproject.toml` (setuptools). The `libmagic` shared library is
+required (`python-magic` is only the ctypes binding).
 
 ## libmagic
 
@@ -37,21 +37,23 @@ That puts `tsvtojson`, `repackage`, `poster`, `repackageandpost`,
 tsvtojson -h
 ```
 
-`hirlite` is declared as a dependency for `translatejson`'s translation cache.
-It often fails to build on current Python. If `pip install -e .` dies on
-hirlite, install the rest and skip it:
+`translatejson` needs **hirlite**, which often fails to build on current
+Python. It is an extra, not a required dependency:
 
 ```bash
-python3 -m pip install setuptools iso8601 python-magic 'tika>=1.13'
-python3 -m pip install --no-deps -e .
+python3 -m pip install -e ".[translate]"
 ```
 
-`translatejson` needs hirlite. For many-to-English at scale, use
+For many-to-English at scale, use
 [BigTranslate](https://github.com/chrismattmann/bigtranslate) / Pantogloss
-instead.
+instead. Tika (`tika>=1.13`) is a normal dependency.
 
-Tika is a normal dependency (`tika>=1.13`). There is no separate
-`buildout install with-tika` path anymore.
+Tests:
+
+```bash
+python3 -m pip install -e . --group=tests
+python3 -m pytest
+```
 
 ## Next
 
